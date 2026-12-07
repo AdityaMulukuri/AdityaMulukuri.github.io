@@ -41,8 +41,8 @@ main{max-width:760px;margin:0 auto;padding:40px 24px 120px}
 .rot{display:inline-block;border-bottom:1px dotted var(--blue);cursor:pointer;transition:opacity .25s,transform .25s,filter .25s;min-width:1ch}
 .rot.out{opacity:0;transform:translateY(-6px);filter:blur(3px)}
 .rot[data-l]{font-family:"Noto Sans Telugu","Noto Sans Tamil","Noto Sans Kannada","Noto Sans Devanagari","Noto Sans SC","Noto Sans Malayalam","Noto Sans Bengali","Noto Sans JP","Noto Sans KR","Noto Sans Thai",Poppins,sans-serif}
-.tip{position:fixed;z-index:80;background:var(--ink);color:var(--bg);font-size:11px;padding:2px 9px;border-radius:99px;pointer-events:none;opacity:0;transition:opacity .2s}
-.photo{width:65%;margin-left:auto;aspect-ratio:3/4;border-radius:20px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(20,30,80,.35);transition:transform .2s;will-change:transform}.photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1)}
+.tip{position:fixed;white-space:nowrap;z-index:80;background:var(--ink);color:var(--bg);font-size:11px;padding:2px 9px;border-radius:99px;pointer-events:none;opacity:0;transition:opacity .2s}
+.photo{width:59%;margin-left:auto;aspect-ratio:3/4;border-radius:20px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(20,30,80,.35);transition:transform .2s;will-change:transform}.photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1)}
 .sig{font:400 clamp(56px,11vw,86px)/1.2 var(--sig);margin:36px 0 28px;transform:rotate(-2deg);transform-origin:left;display:inline-block;cursor:pointer;clip-path:inset(0 100% 0 0);animation:wipe 1.6s .5s cubic-bezier(.6,0,.3,1) forwards}.sig img{height:clamp(60px,11vw,92px);width:auto;display:block}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sig img{filter:invert(1)}}
 @keyframes wipe{to{clip-path:inset(0 -5% 0 0)}}
 .intro p{margin:0 0 22px}
@@ -137,11 +137,12 @@ body.b #home{display:none}body.b #browse{display:block}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LINKS={}; // edit the hrefs above
 const G=[["English","hey","hi"],["Telugu","నమస్కారం","హాయ్","te"],["Spanish","hola","hola"],["Mandarin Chinese","你好","嗨","zh"],["Kannada","ನಮಸ್ಕಾರ","ಹಾಯ್","kn"],["Japanese","やあ","こんにちは","ja"],["French","salut","coucou"],["Balinese","Om Swastiastu","Om Swastiastu"],["Tamil","வணக்கம்","ஹாய்","ta"],["Hindi","नमस्ते","हाय","hi"],["Italian","ciao","ciao"],["Singlish","eh","hello lah"],["Malayalam","ഹലോ","ഹായ്","ml"],["Bengali","নমস্কার","হাই","bn"],["Korean","안녕","안녕하세요","ko"],["Portuguese","olá","oi"],["German","hallo","hi"],["Thai","สวัสดี","หวัดดี","th"],["Hawaiian","aloha","aloha"],["Swahili","jambo","habari"],["Every dev ever","hello, world","hello, world"],["Wave","👋","👋"]];
+const R=[["hey","hi"],["namaskaram","haay"],["hola","hola"],["ni hao","hai"],["namaskara","haay"],["yaa","konnichiwa"],["salut","coucou"],["om swastiastu","om swastiastu"],["vanakkam","haay"],["namaste","haay"],["ciao","ciao"],["eh","hello lah"],["halo","haay"],["nomoskar","hai"],["annyeong","annyeonghaseyo"],["olá","oi"],["hallo","hi"],["sawasdee","wat dee"],["aloha","aloha"],["jambo","habari"],["hello, world","hello, world"],["wave","wave"]];
 const toast=(m,t=2600)=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),t)};
 function rotor(el){let i=0,lim=6,timer,hover=false;
  const set=n=>{i=n%lim;const g=G[i];el.classList.add('out');setTimeout(()=>{el.textContent=g[el.dataset.k=='hi'?2:1];g[3]?el.setAttribute('lang',g[3]):el.removeAttribute('lang');el.dataset.l=g[3]||'';el.classList.remove('out')},250)};
  const sched=ms=>{clearTimeout(timer);timer=setTimeout(()=>{if(document.hidden||hover)return sched(1000);set(i+1);sched(5000)},ms)};
- el.onmouseenter=e=>{hover=true;const t=$('#tip');t.textContent=G[i][0];const r=el.getBoundingClientRect();t.style.left=r.left+'px';t.style.top=r.bottom+6+'px';t.style.opacity=1};
+ el.onmouseenter=e=>{hover=true;const t=$('#tip');t.textContent=R[i][el.dataset.k=='hi'?1:0]+' ('+G[i][0]+') - Hi';const r=el.getBoundingClientRect();t.style.left=Math.max(8,Math.min(r.left,innerWidth-t.offsetWidth-8))+'px';t.style.top=r.bottom+6+'px';t.style.opacity=1};
  el.onmouseleave=()=>{hover=false;$('#tip').style.opacity=0};
  el.onclick=e=>{if(e.detail===2){lim=1;set(0);sched(15000);return}set(i+1);sched(5000)};
  el.reset=()=>{i=0;lim=6;el.classList.remove('out');el.textContent=G[0][el.dataset.k=='hi'?2:1];el.removeAttribute('lang');sched(15000)};
