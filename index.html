@@ -199,5 +199,7 @@ $('#cal').onclick=e=>{for(let i=0;i<24;i++){const d=document.createElement('div'
 // tab title, idle, console, typed "build"
 let typed='';addEventListener('keydown',e=>{typed=(typed+e.key).slice(-5);if(typed=='build'){for(let i=0;i<30;i++){const d=document.createElement('div');d.style.cssText=`position:fixed;z-index:95;top:-30px;left:${Math.random()*100}vw;width:18px;height:18px;border-radius:3px;background:hsl(${Math.random()*360},70%,60%);transition:top 1.6s ease-in ${Math.random()*.5}s`;document.body.append(d);setTimeout(()=>d.style.top='105vh',30);setTimeout(()=>d.remove(),2500)}}});
 document.addEventListener('click',e=>{const x=e.target.closest('.lab,.pop');if(x)x.classList.toggle('h')});
+// favicon rotator: normal 15s, monkey 5s, repeats while the tab is open
+(function(){const ls=[...document.querySelectorAll('link[rel~="icon"]')],orig=ls.map(l=>l.getAttribute('href'));function show(m){ls.forEach((l,i)=>{if(!m){l.setAttribute('href',orig[i]);return}const s=l.getAttribute('sizes');l.setAttribute('href',(s=='192x192'||l.rel.includes('apple'))?'/favicon-monkey-192.png':'/favicon-monkey-32.png')});setTimeout(()=>show(!m),m?5000:15000)}setTimeout(()=>show(true),15000)})();
 route();
 </script></body></html>
